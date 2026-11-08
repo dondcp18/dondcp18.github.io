@@ -1075,6 +1075,19 @@ body.album-open{overflow:hidden}
 @media(max-width:520px){.scene .invitation-rsvp{width:calc(100% - 1.45rem)}.invitation-rsvp .rsvp-toggle{min-height:76px;padding:1rem}.invitation-rsvp .rsvp-content{padding:0 1rem 1.15rem}.invitation-rsvp .rsvp-row{grid-template-columns:1fr}.invitation-rsvp .rsvp-choice-grid{gap:.33rem}.invitation-rsvp .rsvp-choice{font-size:.68rem}}
 @media(prefers-reduced-motion:reduce){.invitation-rsvp .rsvp-content{animation:none}.invitation-rsvp .rsvp-chevron{transition:none}}
 
+
+/* Compact map actions below expanded timeline cards; no nested buttons. */
+.engage-stop .timeline-maps{grid-row:3;display:none;flex-wrap:wrap;gap:.35rem;min-width:0;align-items:center;padding:0 .18rem .35rem}
+.engage-stop.left .timeline-maps{grid-column:1;text-align:right;justify-content:flex-end}
+.engage-stop.right .timeline-maps{grid-column:3;text-align:left;justify-content:flex-start}
+.engage-stop .engage-card[aria-expanded="true"] + .timeline-maps{display:flex;animation:timelineReveal .3s ease both}
+.timeline-map{display:inline-flex;align-items:center;justify-content:center;gap:.24rem;max-width:100%;min-height:32px;padding:.34rem .53rem;border-radius:999px;border:1px solid rgba(143,111,60,.3);background:rgba(255,255,255,.34);color:inherit;text-decoration:none;font:500 clamp(.56rem,1.7vw,.67rem)/1.3 "Poppins",var(--sans);white-space:normal;word-break:normal;box-shadow:0 2px 9px rgba(0,0,0,.04);transition:background .2s,transform .2s}
+.timeline-map:hover,.timeline-map:focus-visible{background:rgba(255,255,255,.56);transform:translateY(-1px)}
+#s5 .timeline-map,#s6 .timeline-map{border-color:rgba(255,235,192,.35);background:rgba(255,255,255,.095);color:#fff1dc}
+#s5 .timeline-map:hover,#s6 .timeline-map:hover{background:rgba(255,255,255,.18)}
+.timeline-map svg{width:.78rem;height:.78rem;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:520px){.engage-stop{row-gap:.25rem}.timeline-map{padding:.3rem .45rem;min-height:30px;font-size:.58rem}.engage-card em{line-height:1.4}}
+
 </style>
 </head>
 <body>
@@ -1239,18 +1252,18 @@ body.album-open{overflow:hidden}
         <div class="engagement-list">
           <article class="engage-stop left">
             <time>11:00 AM</time><span class="engage-spine" aria-hidden="true"><i></i></span>
-            <button class="engage-card" type="button" aria-expanded="false"><strong>The betrothal</strong><small>St. Joseph’s Syro Malabar Church</small><em>The celebration begins.</em></button>
+            <button class="engage-card" type="button" aria-expanded="false"><strong>The betrothal</strong><small>St. Joseph’s Syro Malabar Church</small><em>Join us at the church for the betrothal ceremony, surrounded by family and loved ones.</em></button><span class="timeline-maps"><a class="timeline-map" href="https://www.google.com/maps/search/?api=1&amp;query=HQ5H%2B8VR%20Kanjirappally%20Keralam" target="_blank" rel="noopener noreferrer" aria-label="Directions to church"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Directions to church</span></a></span>
           </article>
           <article class="engage-stop right">
-            <time>AFTER THE CEREMONY</time><span class="engage-spine" aria-hidden="true"><i></i></span>
-            <button class="engage-card" type="button" aria-expanded="false"><strong>Greetings &amp; photographs</strong><small>A little time with family and friends</small><em>More details to follow.</em></button>
+            <time>AROUND 11:30 AM</time><span class="engage-spine" aria-hidden="true"><i></i></span>
+            <button class="engage-card" type="button" aria-expanded="false"><strong>Greetings &amp; photographs</strong><small>At the church · After the ceremony</small><em>Share your wishes with the couple and gather for photographs with family and friends. Timing is approximate.</em></button><span class="timeline-maps"><a class="timeline-map" href="https://www.google.com/maps/search/?api=1&amp;query=HQ5H%2B8VR%20Kanjirappally%20Keralam" target="_blank" rel="noopener noreferrer" aria-label="Church location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Church location</span></a></span>
           </article>
           <article class="engage-stop left">
-            <time>TO BE CONFIRMED</time><span class="engage-spine" aria-hidden="true"><i></i></span>
-            <button class="engage-card" type="button" aria-expanded="false"><strong>Celebrate together</strong><small>The rest of the day</small><em>We’ll share the schedule as plans are finalised.</em></button>
+            <time>AROUND 1:00 PM</time><span class="engage-spine" aria-hidden="true"><i></i></span>
+            <button class="engage-card" type="button" aria-expanded="false"><strong>Celebrate together</strong><small>From around 1 PM · The rest of the day</small><em>After the photographs, we’ll continue celebrating and spend time together. The timing is flexible as the day unfolds.</em></button>
           </article>
         </div>
-        <p class="timeline-note">Further timings will be added once confirmed.</p>
+        <p class="timeline-note">Times after the ceremony are approximate and may shift as the day unfolds.</p>
       </section>
 
       <section class="invitation-rsvp rv" data-rsvp="s2" aria-label="RSVP for the Betrothal" data-open="false">
@@ -1348,11 +1361,11 @@ body.album-open{overflow:hidden}
         <div class="engagement-list">
           <article class="engage-stop left">
             <time>7:00 PM</time><span class="engage-spine" aria-hidden="true"><i></i></span>
-            <button class="engage-card" type="button" aria-expanded="false"><strong>Madhuramveppu</strong><small>Don’s House</small><em>We begin the evening at home with a cherished tradition.</em></button>
+            <button class="engage-card" type="button" aria-expanded="false"><strong>Madhuramveppu</strong><small>Don’s House</small><em>We begin the evening at home with the traditional Madhuramveppu, sharing sweet moments with family and friends before heading to the resort.</em></button><span class="timeline-maps"><a class="timeline-map" href="https://maps.app.goo.gl/UkGB81A5g1Hqh62N9" target="_blank" rel="noopener noreferrer" aria-label="Directions to Don’s House"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Directions to Don’s House</span></a></span>
           </article>
           <article class="engage-stop right">
             <time>AROUND 9:00 PM*</time><span class="engage-spine" aria-hidden="true"><i></i></span>
-            <button class="engage-card" type="button" aria-expanded="false"><strong>Bachelor’s Party</strong><small>Springdale Heritage Resort · Periyar</small><em>After Madhuramveppu, we travel to the resort for the party.</em></button>
+            <button class="engage-card" type="button" aria-expanded="false"><strong>Bachelor’s Party</strong><small>Springdale Heritage Resort · Periyar</small><em>The night continues at the resort after Madhuramveppu. Join us for music, laughter and an evening together. Around 9 PM is an estimate.</em></button><span class="timeline-maps"><a class="timeline-map" href="https://maps.app.goo.gl/QeV1Snhv4C9R3AJ79" target="_blank" rel="noopener noreferrer" aria-label="Resort location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Resort location</span></a><a class="timeline-map" href="https://maps.app.goo.gl/8JjPTvDz9Ca11j6DA" target="_blank" rel="noopener noreferrer" aria-label="Route from house"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Route from house</span></a></span>
           </article>
         </div>
         <p class="timeline-note">*9:00 PM is an estimate. The party begins once Madhuramveppu finishes and guests arrive at the resort.</p>
@@ -1411,11 +1424,12 @@ body.album-open{overflow:hidden}
         <dl>
           <dt>When</dt><dd>Wednesday, 6 January 2027, ceremony at 3:30 pm</dd>
           <dt>Where</dt><dd>St. Mary’s Syro Malabar Church<br><span style="opacity:.75">J4P4+CVM, Anakzy, Vellaramkunnu, Keralam 685535</span></dd>
-          <dt>Evening</dt><dd>Reception to follow at St. Mary’s Parish and Event Hall.</dd>
+          <dt>Evening</dt><dd>Reception to follow at St. Mary’s Parish and Event Hall, Vellaramkunnu.</dd>
         </dl>
         <div class="btns">
           <a href="https://www.google.com/maps/search/?api=1&amp;query=J4P4%2BCVM%20Vellaramkunnu%20Keralam" target="_blank" rel="noopener" class="glass-action"><svg class="glass-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>View in maps</span></a>
           <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Don%20%26%20Reshma%20Wedding&amp;dates=20270106T100000Z/20270106T163000Z&amp;location=St.%20Mary%27s%20Syro%20Malabar%20Church%2C%20Vellaramkunnu" target="_blank" rel="noopener" class="glass-action"><svg class="glass-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg><span>Add to calendar</span></a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=St.%20Mary%27s%20Parish%20and%20Event%20Hall%2C%20Vellaramkunnu%2C%20Kerala" target="_blank" rel="noopener noreferrer" class="glass-action" aria-label="Find St. Mary’s Parish and Event Hall on Google Maps"><svg class="glass-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Reception hall in maps</span></a>
         </div>
       </div></section>
       <section class="rv wedding-timeline" aria-label="Wedding day timeline">
@@ -1423,18 +1437,18 @@ body.album-open{overflow:hidden}
         <div class="engagement-list wedding-list">
           <article class="engage-stop left">
             <time>3:30 PM</time><span class="engage-spine" aria-hidden="true"><i></i></span>
-            <button class="engage-card" type="button" aria-expanded="true"><strong>The ceremony</strong><small>St. Mary’s Syro Malabar Church</small><em>The day begins with the vows.</em></button>
+            <button class="engage-card" type="button" aria-expanded="true"><strong>The ceremony</strong><small>St. Mary’s Syro Malabar Church</small><em>The marriage ceremony begins at 3:30 PM. Allow about two hours for the service before we gather for photographs and greetings.</em></button><span class="timeline-maps"><a class="timeline-map" href="https://www.google.com/maps/search/?api=1&amp;query=J4P4%2BCVM%20Vellaramkunnu%20Keralam" target="_blank" rel="noopener noreferrer" aria-label="Directions to church"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Directions to church</span></a></span>
           </article>
           <article class="engage-stop right">
-            <time>AFTER THE CEREMONY</time><span class="engage-spine" aria-hidden="true"><i></i></span>
-            <button class="engage-card" type="button" aria-expanded="false"><strong>Photographs &amp; greetings</strong><small>A moment to celebrate together</small><em>More details will be shared soon.</em></button>
+            <time>AROUND 5:30 PM</time><span class="engage-spine" aria-hidden="true"><i></i></span>
+            <button class="engage-card" type="button" aria-expanded="false"><strong>Photographs &amp; greetings</strong><small>Following the ceremony · At the church</small><em>Join the couple for photographs, congratulations and a little time together after the service, from around 5:30 PM.</em></button><span class="timeline-maps"><a class="timeline-map" href="https://www.google.com/maps/search/?api=1&amp;query=J4P4%2BCVM%20Vellaramkunnu%20Keralam" target="_blank" rel="noopener noreferrer" aria-label="Church location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Church location</span></a></span>
           </article>
           <article class="engage-stop left">
             <time>EVENING</time><span class="engage-spine" aria-hidden="true"><i></i></span>
-            <button class="engage-card" type="button" aria-expanded="false"><strong>The reception</strong><small>As the evening begins</small><em>St. Mary’s Parish and Event Hall. Exact timing to be confirmed.</em></button>
+            <button class="engage-card" type="button" aria-expanded="false"><strong>The reception</strong><small>St. Mary’s Parish and Event Hall</small><em>After the ceremony and photographs, join us at the parish and event hall for the reception. Come celebrate the newlyweds with family and friends—there is no fixed start time.</em></button><span class="timeline-maps"><a class="timeline-map" href="https://www.google.com/maps/search/?api=1&amp;query=St.%20Mary%27s%20Parish%20and%20Event%20Hall%2C%20Vellaramkunnu%2C%20Kerala" target="_blank" rel="noopener noreferrer" aria-label="Directions to reception"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Directions to reception</span></a></span>
           </article>
         </div>
-        <p class="timeline-note">Further timings will be shared once confirmed.</p>
+        <p class="timeline-note">The ceremony begins at 3:30 PM and is expected to last about two hours. Photographs follow around 5:30 PM; the reception follows without a fixed start time.</p>
       </section>
       <section class="scripture rv" aria-label="Scripture for The Wedding">
         <span class="scripture-ornament" aria-hidden="true">✦</span>
